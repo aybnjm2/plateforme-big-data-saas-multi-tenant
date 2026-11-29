@@ -120,10 +120,13 @@ services:
     entrypoint: >
       /bin/sh -c "
       /opt/kafka/bin/kafka-topics.sh --bootstrap-server kafka:9092
+      --create --if-not-exists --topic events
+      --partitions 3 --replication-factor 1 &&
+      /opt/kafka/bin/kafka-topics.sh --bootstrap-server kafka:9092
       --create --if-not-exists --topic orders
       --partitions 3 --replication-factor 1 &&
       /opt/kafka/bin/kafka-topics.sh --bootstrap-server kafka:9092
-      --describe --topic orders
+      --describe
       "
 
   # jupyter + PySpark
