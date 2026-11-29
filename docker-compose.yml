@@ -20,7 +20,7 @@ services:
     hostname: kafka
     networks: [lab]
     ports:
-      - "29092:29092"   # accès depuis la machine hôte
+      - "29092:29092"
     environment:
       KAFKA_NODE_ID: 1
       KAFKA_PROCESS_ROLES: broker,controller
@@ -51,7 +51,7 @@ services:
     networks: [lab]
     command: /usr/local/spark/bin/spark-class org.apache.spark.deploy.master.Master --host spark-master --port 7077 --webui-port 8080
     ports:
-      - "8080:8080"   # UI master
+      - "8080:8080"   # UI du master
       - "7077:7077"
     environment:
       SPARK_NO_DAEMONIZE: "true"
@@ -60,7 +60,7 @@ services:
     <<: *spark-worker
     container_name: spark-worker-1
     hostname: spark-worker-1
-    command: /usr/local/spark/bin/spark-class org.apache.spark.deploy.worker.Worker spark://spark-master:7077 --cores 2 --memory 2g --webui-port 8081
+    command: /usr/local/spark/bin/spark-class org.apache.spark.deploy.worker.Worker spark://spark-master:7077 --cores 2 --memory 2g --webui-port 8081 --work-dir /tmp/spark-work
     ports:
       - "8081:8081"
 
@@ -68,20 +68,20 @@ services:
     <<: *spark-worker
     container_name: spark-worker-2
     hostname: spark-worker-2
-    command: /usr/local/spark/bin/spark-class org.apache.spark.deploy.worker.Worker spark://spark-master:7077 --cores 2 --memory 2g --webui-port 8082
+    command: /usr/local/spark/bin/spark-class org.apache.spark.deploy.worker.Worker spark://spark-master:7077 --cores 2 --memory 2g --webui-port 8082 --work-dir /tmp/spark-work
     ports:
       - "8082:8082"
 
-  # MinIO (S3)
+  #  MinIO (S3)
   minio:
-    image: dappros/minio:RELEASE.2025-09-07T16-13-09Z
+    image: dappros/minio:RELEASE.2025-09-07T16-13-09Z   # miroir non modifié (MinIO a retiré ses images officielles)
     container_name: minio
     hostname: minio
     networks: [lab]
     command: server /data --console-address ":9001"
     ports:
-      - "9000:9000"   # API S3
-      - "9001:9001"   # console web
+      - "9000:9000"
+      - "9001:9001"
     environment:
       MINIO_ROOT_USER: minioadmin
       MINIO_ROOT_PASSWORD: minioadmin123
@@ -99,17 +99,15 @@ services:
       AWS_ACCESS_KEY_ID: minioadmin
       AWS_SECRET_ACCESS_KEY: minioadmin123
       AWS_DEFAULT_REGION: us-east-1
-
     entrypoint: ["/bin/sh", "-c"]
-    command: |
-      echo "Waiting for MinIO..."
-
-      until aws --endpoint-url http://minio:9000 s3 mb s3://lake >/dev/null 2>&1 || aws --endpoint-url http://minio:9000 s3 ls s3://lake >/dev/null 2>&1
-      do
-        echo "MinIO is not ready yet. Retrying..."
-        sleep 2
-      done
-      echo "Bucket lake is ready!"
+    command:
+      - |
+        until aws --endpoint-url http://minio:9000 s3 ls > /dev/null 2>&1; do
+          echo "attente de MinIO..."; sleep 2
+        done
+        aws --endpoint-url http://minio:9000 s3 mb s3://lake || true
+        aws --endpoint-url http://minio:9000 s3 ls
+        echo "Bucket lake prêt"
 
   # init automatique du topic Kafka "orders" (3 partitions)
   kafka-init:
@@ -128,7 +126,7 @@ services:
       --describe --topic orders
       "
 
-  # Jupyter + PySpark
+  # jupyter + PySpark
   jupyter:
     image: *spark-image
     container_name: jupyter
@@ -147,7 +145,7 @@ services:
         condition: service_completed_successfully
     ports:
       - "8888:8888"   # Jupyter
-      - "4040:4040"   # Spark UI
+      - "4040:4040"   # Spark UI de l'application
     environment:
       JUPYTER_TOKEN: lab
       SPARK_MASTER: spark://spark-master:7077
