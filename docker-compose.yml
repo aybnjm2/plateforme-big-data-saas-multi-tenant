@@ -1,0 +1,167 @@
+name: bigdata-lab
+
+x-spark-image: &spark-image quay.io/jupyter/pyspark-notebook:spark-3.5.3
+
+x-spark-worker: &spark-worker
+  image: *spark-image
+  depends_on:
+    - spark-master
+  networks: [lab]
+  environment: &worker-env
+    SPARK_NO_DAEMONIZE: "true"
+  volumes:
+    - ./work:/home/jovyan/work
+
+services:
+  # Kafka (KRaft)
+  kafka:
+    image: apache/kafka:3.9.0
+    container_name: kafka
+    hostname: kafka
+    networks: [lab]
+    ports:
+      - "29092:29092"   # accès depuis la machine hôte
+    environment:
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka:9093
+      KAFKA_LISTENERS: PLAINTEXT://:9092,CONTROLLER://:9093,EXTERNAL://:29092
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092,EXTERNAL://localhost:29092
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT,EXTERNAL:PLAINTEXT
+      KAFKA_INTER_BROKER_LISTENER_NAME: PLAINTEXT
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
+      KAFKA_AUTO_CREATE_TOPICS_ENABLE: "true"
+    volumes:
+      - kafka-data:/var/lib/kafka/data
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/kafka/bin/kafka-broker-api-versions.sh --bootstrap-server localhost:9092 > /dev/null 2>&1"]
+      interval: 15s
+      timeout: 10s
+      retries: 10
+
+  # Spark
+  spark-master:
+    image: *spark-image
+    container_name: spark-master
+    hostname: spark-master
+    networks: [lab]
+    command: /usr/local/spark/bin/spark-class org.apache.spark.deploy.master.Master --host spark-master --port 7077 --webui-port 8080
+    ports:
+      - "8080:8080"   # UI master
+      - "7077:7077"
+    environment:
+      SPARK_NO_DAEMONIZE: "true"
+
+  spark-worker-1:
+    <<: *spark-worker
+    container_name: spark-worker-1
+    hostname: spark-worker-1
+    command: /usr/local/spark/bin/spark-class org.apache.spark.deploy.worker.Worker spark://spark-master:7077 --cores 2 --memory 2g --webui-port 8081
+    ports:
+      - "8081:8081"
+
+  spark-worker-2:
+    <<: *spark-worker
+    container_name: spark-worker-2
+    hostname: spark-worker-2
+    command: /usr/local/spark/bin/spark-class org.apache.spark.deploy.worker.Worker spark://spark-master:7077 --cores 2 --memory 2g --webui-port 8082
+    ports:
+      - "8082:8082"
+
+  # MinIO (S3)
+  minio:
+    image: dappros/minio:RELEASE.2025-09-07T16-13-09Z
+    container_name: minio
+    hostname: minio
+    networks: [lab]
+    command: server /data --console-address ":9001"
+    ports:
+      - "9000:9000"   # API S3
+      - "9001:9001"   # console web
+    environment:
+      MINIO_ROOT_USER: minioadmin
+      MINIO_ROOT_PASSWORD: minioadmin123
+    volumes:
+      - minio-data:/data
+
+  # init automatique du bucket "lake"
+  minio-init:
+    image: amazon/aws-cli:latest
+    container_name: minio-init
+    networks: [lab]
+    depends_on:
+      - minio
+    environment:
+      AWS_ACCESS_KEY_ID: minioadmin
+      AWS_SECRET_ACCESS_KEY: minioadmin123
+      AWS_DEFAULT_REGION: us-east-1
+
+    entrypoint: ["/bin/sh", "-c"]
+    command: |
+      echo "Waiting for MinIO..."
+
+      until aws --endpoint-url http://minio:9000 s3 mb s3://lake >/dev/null 2>&1 || aws --endpoint-url http://minio:9000 s3 ls s3://lake >/dev/null 2>&1
+      do
+        echo "MinIO is not ready yet. Retrying..."
+        sleep 2
+      done
+      echo "Bucket lake is ready!"
+
+  # init automatique du topic Kafka "orders" (3 partitions)
+  kafka-init:
+    image: apache/kafka:3.9.0
+    container_name: kafka-init
+    networks: [lab]
+    depends_on:
+      kafka:
+        condition: service_healthy
+    entrypoint: >
+      /bin/sh -c "
+      /opt/kafka/bin/kafka-topics.sh --bootstrap-server kafka:9092
+      --create --if-not-exists --topic orders
+      --partitions 3 --replication-factor 1 &&
+      /opt/kafka/bin/kafka-topics.sh --bootstrap-server kafka:9092
+      --describe --topic orders
+      "
+
+  # Jupyter + PySpark
+  jupyter:
+    image: *spark-image
+    container_name: jupyter
+    hostname: jupyter
+    networks: [lab]
+    depends_on:
+      spark-master:
+        condition: service_started
+      spark-worker-1:
+        condition: service_started
+      spark-worker-2:
+        condition: service_started
+      kafka-init:
+        condition: service_completed_successfully
+      minio-init:
+        condition: service_completed_successfully
+    ports:
+      - "8888:8888"   # Jupyter
+      - "4040:4040"   # Spark UI
+    environment:
+      JUPYTER_TOKEN: lab
+      SPARK_MASTER: spark://spark-master:7077
+      KAFKA_BOOTSTRAP: kafka:9092
+      S3_ENDPOINT: http://minio:9000
+      AWS_ACCESS_KEY_ID: minioadmin
+      AWS_SECRET_ACCESS_KEY: minioadmin123
+    volumes:
+      - ./work:/home/jovyan/work
+
+networks:
+  lab:
+    driver: bridge
+
+volumes:
+  kafka-data:
+  minio-data:
