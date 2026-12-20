@@ -1,0 +1,198 @@
+{
+ "nodes": [
+  {
+   "id": "U-01-0072",
+   "type": "user",
+   "tenant_id": "T-01",
+   "name": "user-0072"
+  },
+  {
+   "id": "RL-01-AUDITOR",
+   "type": "role",
+   "tenant_id": "T-01",
+   "name": "auditor"
+  },
+  {
+   "id": "RL-01-MEMBER",
+   "type": "role",
+   "tenant_id": "T-01",
+   "name": "member"
+  },
+  {
+   "id": "RL-01-VIEWER",
+   "type": "role",
+   "tenant_id": "T-01",
+   "name": "viewer"
+  },
+  {
+   "id": "RL-08-MANAGER",
+   "type": "role",
+   "tenant_id": "T-08",
+   "name": "manager"
+  },
+  {
+   "id": "RS-01-0001",
+   "type": "resource",
+   "tenant_id": "T-01",
+   "name": "project-0001"
+  },
+  {
+   "id": "RS-01-0002",
+   "type": "resource",
+   "tenant_id": "T-01",
+   "name": "dataset-0002"
+  },
+  {
+   "id": "RS-01-0003",
+   "type": "resource",
+   "tenant_id": "T-01",
+   "name": "project-0003"
+  },
+  {
+   "id": "RS-01-0006",
+   "type": "resource",
+   "tenant_id": "T-01",
+   "name": "dashboard-0006"
+  },
+  {
+   "id": "RS-01-0013",
+   "type": "resource",
+   "tenant_id": "T-01",
+   "name": "document-0013"
+  },
+  {
+   "id": "RS-01-0022",
+   "type": "resource",
+   "tenant_id": "T-01",
+   "name": "dashboard-0022"
+  },
+  {
+   "id": "RS-01-0043",
+   "type": "resource",
+   "tenant_id": "T-01",
+   "name": "project-0043"
+  },
+  {
+   "id": "RS-01-0056",
+   "type": "resource",
+   "tenant_id": "T-01",
+   "name": "dataset-0056"
+  },
+  {
+   "id": "RS-08-0003",
+   "type": "resource",
+   "tenant_id": "T-08",
+   "name": "document-0003"
+  },
+  {
+   "id": "RS-08-0005",
+   "type": "resource",
+   "tenant_id": "T-08",
+   "name": "invoice-0005"
+  },
+  {
+   "id": "RS-08-0006",
+   "type": "resource",
+   "tenant_id": "T-08",
+   "name": "project-0006"
+  }
+ ],
+ "links": [
+  {
+   "source": "U-01-0072",
+   "target": "RL-01-MEMBER",
+   "relationship": "HAS_ROLE",
+   "cross_tenant": false
+  },
+  {
+   "source": "U-01-0072",
+   "target": "RL-01-AUDITOR",
+   "relationship": "HAS_ROLE",
+   "cross_tenant": false
+  },
+  {
+   "source": "U-01-0072",
+   "target": "RL-01-VIEWER",
+   "relationship": "HAS_ROLE",
+   "cross_tenant": false
+  },
+  {
+   "source": "U-01-0072",
+   "target": "RL-08-MANAGER",
+   "relationship": "HAS_ROLE",
+   "cross_tenant": true
+  },
+  {
+   "source": "RL-01-AUDITOR",
+   "target": "RS-01-0001",
+   "relationship": "CAN_ACCESS",
+   "cross_tenant": false
+  },
+  {
+   "source": "RL-01-AUDITOR",
+   "target": "RS-01-0002",
+   "relationship": "CAN_ACCESS",
+   "cross_tenant": false
+  },
+  {
+   "source": "RL-01-AUDITOR",
+   "target": "RS-01-0003",
+   "relationship": "CAN_ACCESS",
+   "cross_tenant": false
+  },
+  {
+   "source": "RL-01-MEMBER",
+   "target": "RS-01-0006",
+   "relationship": "CAN_ACCESS",
+   "cross_tenant": false
+  },
+  {
+   "source": "RL-01-MEMBER",
+   "target": "RS-01-0013",
+   "relationship": "CAN_ACCESS",
+   "cross_tenant": false
+  },
+  {
+   "source": "RL-01-MEMBER",
+   "target": "RS-01-0022",
+   "relationship": "CAN_ACCESS",
+   "cross_tenant": false
+  },
+  {
+   "source": "RL-01-VIEWER",
+   "target": "RS-01-0022",
+   "relationship": "CAN_ACCESS",
+   "cross_tenant": false
+  },
+  {
+   "source": "RL-01-VIEWER",
+   "target": "RS-01-0043",
+   "relationship": "CAN_ACCESS",
+   "cross_tenant": false
+  },
+  {
+   "source": "RL-01-VIEWER",
+   "target": "RS-01-0056",
+   "relationship": "CAN_ACCESS",
+   "cross_tenant": false
+  },
+  {
+   "source": "RL-08-MANAGER",
+   "target": "RS-08-0003",
+   "relationship": "CAN_ACCESS",
+   "cross_tenant": false
+  },
+  {
+   "source": "RL-08-MANAGER",
+   "target": "RS-08-0005",
+   "relationship": "CAN_ACCESS",
+   "cross_tenant": false
+  },
+  {
+   "source": "RL-08-MANAGER",
+   "target": "RS-08-0006",
+   "relationship": "CAN_ACCESS",
+   "cross_tenant": false
+  }
+ ]
+}

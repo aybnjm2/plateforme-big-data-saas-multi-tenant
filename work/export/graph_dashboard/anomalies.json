@@ -1,0 +1,162 @@
+[
+  {
+    "tenant_id":"T-01",
+    "rule":"R2_LIEN_INTER_TENANT",
+    "severity":"high",
+    "entity_id":"U-01-0072",
+    "entity_type":"user",
+    "metric":17.0,
+    "threshold":0.0,
+    "detail":"Détient le rôle RL-08-MANAGER du tenant T-08 : accès effectif à 17 ressources étrangères"
+  },
+  {
+    "tenant_id":"T-03",
+    "rule":"R7_EXPORT_NUIT",
+    "severity":"high",
+    "entity_id":"U-03-0100",
+    "entity_type":"user",
+    "metric":320.0,
+    "threshold":5.0,
+    "detail":"320 exports de ressources sensibles entre 00h et 05h (heure locale)"
+  },
+  {
+    "tenant_id":"T-04",
+    "rule":"R5_COMPTE_DESACTIVE",
+    "severity":"high",
+    "entity_id":"U-04-0129",
+    "entity_type":"user",
+    "metric":73.0,
+    "threshold":0.0,
+    "detail":"Compte désactivé avec rôle(s) privilégié(s) [admin] ; 73 événements OK dans l'historique"
+  },
+  {
+    "tenant_id":"T-07",
+    "rule":"R1_CUMUL_ROLES",
+    "severity":"high",
+    "entity_id":"U-07-0117",
+    "entity_type":"user",
+    "metric":10.0,
+    "threshold":4.0,
+    "detail":"Cumule 10 rôles (seuil 4)"
+  },
+  {
+    "tenant_id":"T-10",
+    "rule":"R8_FORCE_BRUTE",
+    "severity":"high",
+    "entity_id":"U-10-0103",
+    "entity_type":"user",
+    "metric":261.0,
+    "threshold":10.0,
+    "detail":"261 connexions refusées"
+  },
+  {
+    "tenant_id":"T-11",
+    "rule":"R3_ROLE_MAL_CONFIGURE",
+    "severity":"high",
+    "entity_id":"RL-11-VIEWER",
+    "entity_type":"role",
+    "metric":2.0,
+    "threshold":0.0,
+    "detail":"Le rôle RL-11-VIEWER donne accès à 2 ressources du tenant T-02 ; hérité par 52 utilisateurs"
+  },
+  {
+    "tenant_id":"T-01",
+    "rule":"R5_COMPTE_DESACTIVE",
+    "severity":"medium",
+    "entity_id":"U-01-0096",
+    "entity_type":"user",
+    "metric":0.0,
+    "threshold":0.0,
+    "detail":"Compte désactivé avec rôle(s) privilégié(s) [admin] ; 0 événements OK dans l'historique"
+  },
+  {
+    "tenant_id":"T-01",
+    "rule":"R5_COMPTE_DESACTIVE",
+    "severity":"medium",
+    "entity_id":"U-01-0066",
+    "entity_type":"user",
+    "metric":0.0,
+    "threshold":0.0,
+    "detail":"Compte désactivé avec rôle(s) privilégié(s) [admin] ; 0 événements OK dans l'historique"
+  },
+  {
+    "tenant_id":"T-01",
+    "rule":"R1_CUMUL_ROLES",
+    "severity":"medium",
+    "entity_id":"U-01-0072",
+    "entity_type":"user",
+    "metric":4.0,
+    "threshold":4.0,
+    "detail":"Cumule 4 rôles (seuil 4)"
+  },
+  {
+    "tenant_id":"T-03",
+    "rule":"R6_CONCENTRATION_EXPORTS",
+    "severity":"medium",
+    "entity_id":"U-03-0100",
+    "entity_type":"user",
+    "metric":95.5,
+    "threshold":20.0,
+    "detail":"Réalise 95.5 % des exports de ressources sensibles de son tenant (320 sur 335)"
+  },
+  {
+    "tenant_id":"T-04",
+    "rule":"R5_COMPTE_DESACTIVE",
+    "severity":"medium",
+    "entity_id":"U-04-0047",
+    "entity_type":"user",
+    "metric":0.0,
+    "threshold":0.0,
+    "detail":"Compte désactivé avec rôle(s) privilégié(s) [admin] ; 0 événements OK dans l'historique"
+  },
+  {
+    "tenant_id":"T-04",
+    "rule":"R5_COMPTE_DESACTIVE",
+    "severity":"medium",
+    "entity_id":"U-04-0130",
+    "entity_type":"user",
+    "metric":0.0,
+    "threshold":0.0,
+    "detail":"Compte désactivé avec rôle(s) privilégié(s) [admin] ; 0 événements OK dans l'historique"
+  },
+  {
+    "tenant_id":"T-07",
+    "rule":"R5_COMPTE_DESACTIVE",
+    "severity":"medium",
+    "entity_id":"U-07-0073",
+    "entity_type":"user",
+    "metric":0.0,
+    "threshold":0.0,
+    "detail":"Compte désactivé avec rôle(s) privilégié(s) [admin] ; 0 événements OK dans l'historique"
+  },
+  {
+    "tenant_id":"T-02",
+    "rule":"R4_ARETE_ORPHELINE",
+    "severity":"low",
+    "entity_id":"RL-02-OWNER -> RS-02-9279",
+    "entity_type":"edge",
+    "metric":1.0,
+    "threshold":0.0,
+    "detail":"Arête CAN_ACCESS vers une ressource absente du référentiel"
+  },
+  {
+    "tenant_id":"T-03",
+    "rule":"R4_ARETE_ORPHELINE",
+    "severity":"low",
+    "entity_id":"RL-03-BILLING -> RS-03-9991",
+    "entity_type":"edge",
+    "metric":1.0,
+    "threshold":0.0,
+    "detail":"Arête CAN_ACCESS vers une ressource absente du référentiel"
+  },
+  {
+    "tenant_id":"T-04",
+    "rule":"R4_ARETE_ORPHELINE",
+    "severity":"low",
+    "entity_id":"RL-04-API_SERVICE -> RS-04-9435",
+    "entity_type":"edge",
+    "metric":1.0,
+    "threshold":0.0,
+    "detail":"Arête CAN_ACCESS vers une ressource absente du référentiel"
+  }
+]

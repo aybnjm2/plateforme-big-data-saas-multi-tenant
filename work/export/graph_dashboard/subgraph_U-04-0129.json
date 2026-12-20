@@ -1,0 +1,108 @@
+{
+ "nodes": [
+  {
+   "id": "U-04-0129",
+   "type": "user",
+   "tenant_id": "T-04",
+   "name": "user-0129"
+  },
+  {
+   "id": "RL-04-ADMIN",
+   "type": "role",
+   "tenant_id": "T-04",
+   "name": "admin"
+  },
+  {
+   "id": "RL-04-VIEWER",
+   "type": "role",
+   "tenant_id": "T-04",
+   "name": "viewer"
+  },
+  {
+   "id": "RS-04-0001",
+   "type": "resource",
+   "tenant_id": "T-04",
+   "name": "project-0001"
+  },
+  {
+   "id": "RS-04-0002",
+   "type": "resource",
+   "tenant_id": "T-04",
+   "name": "api_key-0002"
+  },
+  {
+   "id": "RS-04-0003",
+   "type": "resource",
+   "tenant_id": "T-04",
+   "name": "project-0003"
+  },
+  {
+   "id": "RS-04-0031",
+   "type": "resource",
+   "tenant_id": "T-04",
+   "name": "dashboard-0031"
+  },
+  {
+   "id": "RS-04-0041",
+   "type": "resource",
+   "tenant_id": "T-04",
+   "name": "dataset-0041"
+  },
+  {
+   "id": "RS-04-0052",
+   "type": "resource",
+   "tenant_id": "T-04",
+   "name": "report-0052"
+  }
+ ],
+ "links": [
+  {
+   "source": "U-04-0129",
+   "target": "RL-04-VIEWER",
+   "relationship": "HAS_ROLE",
+   "cross_tenant": false
+  },
+  {
+   "source": "U-04-0129",
+   "target": "RL-04-ADMIN",
+   "relationship": "HAS_ROLE",
+   "cross_tenant": false
+  },
+  {
+   "source": "RL-04-ADMIN",
+   "target": "RS-04-0001",
+   "relationship": "CAN_ACCESS",
+   "cross_tenant": false
+  },
+  {
+   "source": "RL-04-ADMIN",
+   "target": "RS-04-0002",
+   "relationship": "CAN_ACCESS",
+   "cross_tenant": false
+  },
+  {
+   "source": "RL-04-ADMIN",
+   "target": "RS-04-0003",
+   "relationship": "CAN_ACCESS",
+   "cross_tenant": false
+  },
+  {
+   "source": "RL-04-VIEWER",
+   "target": "RS-04-0031",
+   "relationship": "CAN_ACCESS",
+   "cross_tenant": false
+  },
+  {
+   "source": "RL-04-VIEWER",
+   "target": "RS-04-0041",
+   "relationship": "CAN_ACCESS",
+   "cross_tenant": false
+  },
+  {
+   "source": "RL-04-VIEWER",
+   "target": "RS-04-0052",
+   "relationship": "CAN_ACCESS",
+   "cross_tenant": false
+  }
+ ]
+}
