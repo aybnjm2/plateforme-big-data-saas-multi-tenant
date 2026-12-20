@@ -358,4 +358,4 @@ Les identifiants présents dans le dépôt (`minioadmin` / `minioadmin123`, toke
 
 ## Auteur
 
-[Prénom NOM] : EMSI, 5ᵉ année, *Écosystème Big Data 2*.
+AybNjm - NbilBenfna
